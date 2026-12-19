@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "colingillette-com",
+  "compatibility_date": "2026-12-01",
+  // Static site for now: Cloudflare serves the built files in ./dist directly.
+  // When the site needs server code or a D1 database, add "main" (a Worker script)
+  // and bindings here, or switch to the @astrojs/cloudflare adapter.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

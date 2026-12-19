@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "URL Shortener"
 date: 2026-10-10
 ---

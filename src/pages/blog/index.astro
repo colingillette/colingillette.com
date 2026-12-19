@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPosts, postPath, formatDate } from '../../lib/posts';
+
+const posts = await getPosts();
+const title = "Colin Gillette's Blog";
+---
+<Base title={title}>
+	<h1>{title}</h1>
+	<ul class="posts">
+		{posts.map((post) => (
+			<li>
+				<span>{formatDate(post.data.date)}</span> »{' '}
+				<a href={postPath(post)} class="out-of-text-link" title={post.data.title}>{post.data.title}</a>
+			</li>
+		))}
+	</ul>
+</Base>
