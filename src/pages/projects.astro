@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { projects } from '../data/projects';
+---
+<Base title="Projects · Colin Gillette" description="Portfolio projects by Colin Gillette.">
+	<h1>Projects</h1>
+	<p class="lead">Things I've built outside client work, and what I learned from them.</p>
+	{projects.map((p) => (
+		<article class="project">
+			<h2>{p.name}</h2>
+			<p>{p.summary}</p>
+			<ul class="stack" aria-label="Built with">
+				{p.stack.map((s) => <li>{s}</li>)}
+			</ul>
+			<div class="links">
+				{p.post && <a href={p.post}>Read the write-up</a>}
+				{p.repo && <a href={p.repo}>View code on GitHub</a>}
+			</div>
+		</article>
+	))}
+</Base>

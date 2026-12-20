@@ -1,35 +1,68 @@
 ---
+import '@fontsource-variable/schibsted-grotesk';
+import '../styles/global.css';
+
 interface Props {
   title: string;
+  description?: string;
 }
-const { title } = Astro.props;
+const {
+  title,
+  description = 'Colin Gillette is a software engineering consultant in St. Louis. Projects, writing, and how to get in touch.',
+} = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/blog', label: 'Blog' },
+];
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(href + '/'));
+const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!DOCTYPE html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 		<title>{title}</title>
-		<link href="/css/main.css" rel="stylesheet" type="text/css" />
-		<link rel="shortcut icon" type="image/png" href="/img/Gillette.png" />
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
+		<meta name="color-scheme" content="light dark" />
+		<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#121a21" media="(prefers-color-scheme: dark)" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={new URL('/img/Gillette.png', Astro.site)} />
+		<meta name="twitter:card" content="summary" />
+		<link rel="icon" type="image/png" href="/img/Gillette.png" />
+		<link rel="apple-touch-icon" href="/img/Gillette.png" />
 		<link rel="alternate" type="application/atom+xml" title="Colin Gillette's Blog" href="/blog/atom.xml" />
 	</head>
 	<body>
-		<nav>
-			<ul>
-				<li><a class="top-nav out-of-text-link" href="/">Home</a></li>
-				<li><a class="top-nav out-of-text-link" href="/blog">Blog</a></li>
-			</ul>
-		</nav>
-		<div class="container">
+		<a class="skip" href="#main">Skip to content</a>
+		<header class="site-header">
+			<a class="mark" href="/" aria-label="Colin Gillette, home">G</a>
+			<nav aria-label="Main">
+				<ul>
+					{nav.map((item) => (
+						<li><a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
+					))}
+				</ul>
+			</nav>
+		</header>
+		<main id="main">
 			<slot />
-		</div>
-		<footer>
+		</main>
+		<footer class="site-footer">
 			<ul>
-				<li><a class="out-of-text-link" href="mailto:colingillette35@outlook.com">email</a></li>
-				<li><a class="out-of-text-link" href="https://github.com/colingillette">github.com/colingillette</a></li>
-				<li><a class="out-of-text-link" href="https://www.linkedin.com/in/colingillette/">linkedin.com/in/colingillette</a></li>
+				<li><a href="mailto:forms@colingillette.com">Email</a></li>
+				<li><a href="https://github.com/colingillette">GitHub</a></li>
+				<li><a href="https://www.linkedin.com/in/colingillette/">LinkedIn</a></li>
+				<li><a href="/blog/atom.xml">Feed</a></li>
 			</ul>
+			<p>© {new Date().getFullYear()} Colin Gillette</p>
 		</footer>
 	</body>
 </html>
