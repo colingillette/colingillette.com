@@ -6,9 +6,9 @@ description: "Why I moved this site off GitHub Pages, and what changed along the
 
 For years this site was a Jekyll project on GitHub Pages. That setup did exactly what I asked of it: serve a few static pages for free. The problem is that "a few static pages" is all it will ever do. If I want a contact form, a database, or anything that runs code on a server, GitHub Pages is a dead end.
 
-I didn't have a specific feature in mind. I mostly wanted room to grow, so that the next side project could live here instead of on a laptop. Cloudflare's free plan covers DNS, hosting, email forwarding, and a serverless database, which made it an easy choice.
+I didn't have a specific project in mind, and I didn't want to spend much on the site at this time. Cloudflare's free plan covers DNS, hosting, email forwarding, and a serverless database, which made it an easy choice.
 
-As with my [URL Shortener](/blog/2026/10/10/url-shortener), I leaned on an AI agent for most of the legwork and spent my time steering and reviewing. Every change went through a pull request that I read before merging.
+As with my [URL Shortener](/blog/2026/10/10/url-shortener), I leaned on an AI agent for most of the legwork and spent my time steering and reviewing. Every change went through a pull request that I read before merging, but this was a great excuse to continue learning how to utilize an agent the way the rest of the world spent 2026 doing.
 
 ## Step 1: DNS
 
@@ -16,9 +16,7 @@ The domain is still registered at Squarespace, and it's staying there for now. W
 
 ## Step 2: Email
 
-I don't need a real mailbox for this domain. Forwarding to my personal inbox is plenty. Squarespace had been handling that through Mailgun, and moving the nameservers put that at risk, so email was the next thing to move.
-
-Cloudflare Email Routing replaced it in a few minutes: one rule sends forms@colingillette.com to my inbox, and I deleted the old Mailgun records so nothing competes with it.
+I don't need a real mailbox for this domain. Forwarding to my personal inbox is plenty. Squarespace had been handling that through Mailgun, and moving the nameservers put that at risk, so email was the next thing to move. Cloudflare Email Routing replaced it in a few minutes: one rule sends forms@colingillette.com to my inbox, and I deleted the old Mailgun records so nothing competes with it.
 
 ## Step 3: Rebuilding in Astro
 
