@@ -2,6 +2,9 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "colingillette-com",
   "compatibility_date": "2026-12-01",
+  // Wrangler builds the site itself, so deploys and branch previews work
+  // even when Cloudflare's dashboard build command is left empty.
+  "build": { "command": "npm run build" },
   // Static site for now: Cloudflare serves the built files in ./dist directly.
   // When the site needs server code or a D1 database, add "main" (a Worker script)
   // and bindings here, or switch to the @astrojs/cloudflare adapter.
