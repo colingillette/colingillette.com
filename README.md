@@ -26,4 +26,4 @@ Posts are published at `/blog/YYYY/MM/DD/<file-name>`, matching the old Jekyll U
 
 ## Deploy
 
-Cloudflare Workers Builds deploys on every push to `master` (build command `npm run build`, deploy command `npx wrangler deploy`). `wrangler.jsonc` holds the Worker config.
+Cloudflare Workers Builds deploys the `colingillette-com` Worker on every push to `master` (build command `npm run build`, deploy command `npx wrangler deploy`). Pushes to other branches build a preview version with its own `*-colingillette-com.colingillette35.workers.dev` URL. `wrangler.jsonc` holds the Worker config.
