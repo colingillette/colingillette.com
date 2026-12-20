@@ -3,15 +3,17 @@ import Base from '../../layouts/Base.astro';
 import { getPosts, postPath, formatDate } from '../../lib/posts';
 
 const posts = await getPosts();
-const title = "Colin Gillette's Blog";
 ---
-<Base title={title}>
-	<h1>{title}</h1>
-	<ul class="posts">
+<Base title="Blog · Colin Gillette" description="Notes from Colin Gillette on software projects and tools.">
+	<h1>Blog</h1>
+	<p class="lead">Notes on projects and the tools I'm trying. <a href="/blog/atom.xml">Subscribe with RSS</a>.</p>
+	<ul class="entries">
 		{posts.map((post) => (
 			<li>
-				<span>{formatDate(post.data.date)}</span> »{' '}
-				<a href={postPath(post)} class="out-of-text-link" title={post.data.title}>{post.data.title}</a>
+				<a class="entry" href={postPath(post)}>
+					<span class="entry-title">{post.data.title}</span>
+					<span class="entry-sub"><time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time></span>
+				</a>
 			</li>
 		))}
 	</ul>
