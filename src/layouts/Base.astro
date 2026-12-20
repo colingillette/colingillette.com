@@ -1,0 +1,35 @@
+---
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<link href="/css/main.css" rel="stylesheet" type="text/css" />
+		<link rel="shortcut icon" type="image/png" href="/img/Gillette.png" />
+		<link rel="alternate" type="application/atom+xml" title="Colin Gillette's Blog" href="/blog/atom.xml" />
+	</head>
+	<body>
+		<nav>
+			<ul>
+				<li><a class="top-nav out-of-text-link" href="/">Home</a></li>
+				<li><a class="top-nav out-of-text-link" href="/blog">Blog</a></li>
+			</ul>
+		</nav>
+		<div class="container">
+			<slot />
+		</div>
+		<footer>
+			<ul>
+				<li><a class="out-of-text-link" href="mailto:colingillette35@outlook.com">email</a></li>
+				<li><a class="out-of-text-link" href="https://github.com/colingillette">github.com/colingillette</a></li>
+				<li><a class="out-of-text-link" href="https://www.linkedin.com/in/colingillette/">linkedin.com/in/colingillette</a></li>
+			</ul>
+		</footer>
+	</body>
+</html>

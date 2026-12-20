@@ -1,0 +1,23 @@
+---
+import { render } from 'astro:content';
+import Base from '../../../../../layouts/Base.astro';
+import { getPosts, postPath, formatDate, type Post } from '../../../../../lib/posts';
+
+export async function getStaticPaths() {
+	const posts = await getPosts();
+	return posts.map((post) => {
+		const [, , year, month, day, slug] = postPath(post).split('/');
+		return { params: { year, month, day, slug }, props: { post } };
+	});
+}
+
+const { post } = Astro.props as { post: Post };
+const { Content } = await render(post);
+---
+<Base title={post.data.title}>
+	<h1>{post.data.title}</h1>
+	<p class="meta">{formatDate(post.data.date)}</p>
+	<div class="post">
+		<Content />
+	</div>
+</Base>
